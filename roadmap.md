@@ -1,5 +1,10 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
+# Fresh Games Cloudflare covers
+
+- [x] Resolve GameMonetize covers to uploaded Cloudflare WebP images first across cards, history, recommendations and player posters; retain MacVG assets and provider fallback.
+- [x] All 33 Fresh Games tests pass, including missing-image fallback; desktop and phone load real Cloudflare covers on the homepage and player without provider-cover requests.
+
 - [x] Copy the app's pages, styles, bundled catalogs, tests and scripts; keep this project's platform files.
 - [x] Build OK; library, Radio, Fresh TV and About open on desktop and phone.
 - [ ] Add the TMDB key so Fresh TV movie details load live (waits on the owner's key).

@@ -14,6 +14,8 @@ import type { Game } from "@/lib/games/games";
 import { getGameFrameUrl, GAME_FRAME_SANDBOX } from "@/lib/games/game-embed";
 import type { CatalogGameSummary } from "@/lib/games/catalog-shared";
 import { GameCard } from "@/components/games/game-card";
+import { GameCover } from "@/components/games/game-cover";
+import { gameCoverSources } from "@/lib/games/game-cover";
 import { recordRecentGame } from "@/lib/games/recent-games";
 
 export const Route = createFileRoute("/games/game/$slug")({
@@ -24,6 +26,7 @@ export const Route = createFileRoute("/games/game/$slug")({
   },
   head: ({ loaderData }) => {
     const game = loaderData?.game;
+    const cover = gameCoverSources(game?.thumbnail)[0];
     const title = game ? `${game.title} — Play Online | Fresh Games` : "Game — Fresh Games";
     const description = game?.embedUrl
       ? `Play ${game.title} free in your browser. No download or sign-up required.`
@@ -36,6 +39,10 @@ export const Route = createFileRoute("/games/game/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
+        ...(cover?.startsWith("https://") ? [
+          { property: "og:image", content: cover },
+          { name: "twitter:image", content: cover },
+        ] : []),
         ...(game?.embedUrl ? [] : [{ name: "robots", content: "noindex" }]),
       ],
     };
@@ -117,7 +124,7 @@ function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[]
           <button type="button" className="game-player-exit-fullscreen" onClick={() => void fullscreen()}>Exit fullscreen</button>
           {frameUrl && !started ? (
             <div className="game-player-poster">
-              {game.thumbnail && <img src={game.thumbnail} alt="" width="640" height="480" fetchPriority="high" />}
+              {game.thumbnail && <GameCover thumbnail={game.thumbnail} alt="" width="640" height="480" fetchPriority="high" />}
               <div className="game-player-poster-shade" />
               <div className="game-player-poster-content">
                 <h2>{game.title}</h2>
@@ -148,7 +155,7 @@ function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[]
           ) : (
             <div className="game-player-poster">
               {game.thumbnail ? (
-                <img src={game.thumbnail} alt={`${game.title} cover`} width="640" height="480" fetchPriority="high" />
+                <GameCover thumbnail={game.thumbnail} alt={`${game.title} cover`} width="640" height="480" fetchPriority="high" />
               ) : (
                 <Gamepad2 className="game-player-placeholder-icon" size={76} aria-hidden="true" />
               )}
@@ -210,7 +217,7 @@ function GamePage({ game, related }: { game: Game; related: CatalogGameSummary[]
             {related.map((item) => (
               <Link key={item.slug} to="/games/game/$slug" params={{ slug: item.slug }} className="game-player-card">
                 <div className="game-player-card-image">
-                  {item.thumbnail && <img src={item.thumbnail} alt={item.title} width="320" height="240" loading="lazy" />}
+                  {item.thumbnail && <GameCover thumbnail={item.thumbnail} alt={item.title} width="320" height="240" loading="lazy" />}
                 </div>
                 <strong>{item.title}</strong>
                 <span>{item.category}</span>
