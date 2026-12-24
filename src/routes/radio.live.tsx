@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { createFileRoute } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { radioCatalogOptions } from '@/lib/live/catalog-options';
@@ -57,6 +58,7 @@ function LiveRadioPage() {
     <div className="live-radio-chips mt-4" aria-label="Popular countries">
       {['', 'Uganda', 'Kenya', 'Tanzania', 'Nigeria', 'South Africa', 'United Kingdom', 'United States', 'India'].map(name => <Button key={name || 'all'} variant="outline" aria-pressed={country === name} onClick={() => set({ country: name, region: '', continent: '' })}>{name || 'Worldwide'}</Button>)}
     </div>
+    {stations.length > 0 && <PageAd />}
     <div className="mt-4"><ProgressiveRadioDirectory key={JSON.stringify([deferredQ, region, genre, country, continent])} stations={stations} /></div>
     {!stations.length && <div role="status" className="py-12 text-center text-muted-foreground"><p>{country && !countryStationCounts.get(country) ? `No stations available for ${country} in this snapshot.` : 'No stations match these filters.'}</p><Button variant="ghost" className="mt-3" onClick={() => set({ q: '', country: '', region: '', genre: '', continent: '' })}>Reset filters</Button></div>}
   </div>;

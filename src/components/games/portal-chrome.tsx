@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useHydrated, useLocation, useNavigate, useSearch } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -96,6 +97,7 @@ export function PortalChrome({ children }: { children: ReactNode }) {
     <aside id="site-navigation" className="portal-sidebar">{navigation(false)}</aside>
     <div className="fresh-content">
       {children}
+      {(location.pathname.startsWith("/games/game/") || location.pathname === "/games/history") && <PageAd placement="document" />}
       <SiteFooter owner="Fresh Games. Game rights belong to their respective owners." quickLinks={[{ to: '/games', label: 'Home' }, { to: '/games/history', label: 'History' }, { to: '/about', label: 'About Us' }, { to: '/disclaimer', label: 'Disclaimer' }]} legalLinks={[{ to: '/terms', label: 'Terms of Service' }, { to: '/privacy', label: 'Privacy Policy' }]} />
     </div>
   </div>;

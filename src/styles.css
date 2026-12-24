@@ -1113,9 +1113,10 @@ html[data-app="freshflix"] input[type="search"]::-webkit-search-cancel-button { 
 @media (min-width: 1024px) {
   .feed-cell { contain-intrinsic-size: auto 300px auto 500px; }
 }
-/* Responsive ads cannot push the feed down after their network response arrives. */
-.ad-slot-frame { height: 100px; contain: layout size; }
-@media (min-width: 640px) { .ad-slot-frame { height: 250px; } }
+/* Reserve space without clipping Google's automatically sized creative. */
+.ad-slot-frame { min-height: 250px; }
+html[data-app="radio"] .library-ad, html[data-app="freshflix"] .library-ad, html[data-app="games"] .library-ad { max-width: 1200px; margin-inline: auto; }
+html[data-app="games"] .library-ad { background: var(--portal-surface); color: var(--portal-ink); }
 
 
 /* ===== App-wide bottom navigation (Library / Entertainment) ===== */

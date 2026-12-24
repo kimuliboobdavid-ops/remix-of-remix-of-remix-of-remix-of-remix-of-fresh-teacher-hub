@@ -67,3 +67,12 @@
 - [x] Remove flipbook print page-selection menus and use the same PDF print flow.
 - [x] All 10 focused tests pass; desktop document and popup-flipbook buttons request native PDF printing without a submenu. Android-like Chromium exposes the PDF-viewer fallback; no canvas pages or blank popups.
 - [ ] Verify Android system printing and downloads on a physical phone (waits on the owner's installed app).
+
+
+# AdSense coverage and navigation
+
+- [x] Remove document-only ad eligibility; production defaults on without relying on an unset build flag, preserving preview and legal-page safeguards.
+- [x] Use one shared script and visible-slot request flow across all four sections; navigation gets fresh elements, without timed refreshes.
+- [x] Add Radio, TV, Games and Library homepage placements outside players and controls; remove fixed-height creative clipping.
+- [ ] Verify focused ad tests and desktop/phone placements and navigation.
+- [ ] Verify live ad serving and earnings after the owner syncs and manually deploys to GitHub Pages; preview cannot generate real ad impressions.

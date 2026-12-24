@@ -1,3 +1,4 @@
+import { AdBanner } from '@/components/ad-banner';
 import { useEffect, useLayoutEffect, useRef, useState, type SyntheticEvent, type TouchEvent } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
@@ -114,6 +115,7 @@ function Index() {
         </span>)}
         </div>)}
       </div>
+      {doorSettled && <AdBanner placement="catalog" identity="library-home" />}
     </div>
   </div>;
 }

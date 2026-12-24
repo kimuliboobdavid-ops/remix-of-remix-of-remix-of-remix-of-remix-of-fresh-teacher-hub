@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { Link, useNavigate, useLocation } from '@tanstack/react-router';
 import { Compass, Users, Home, Menu, Search, X, Trophy, Music2, Mic2, Heart, Flame, Radio, AudioLines, Sparkles, GraduationCap, MicVocal, CassetteTape } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -73,5 +74,5 @@ export function AppShell({children}:{children:ReactNode}) {
     </div>
     <ThemeToggle />
   </>} />
-  <main className="app-main">{children}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
+  <main className="app-main">{children}{path !== "/" && path !== "/live" && <PageAd placement={path.startsWith("/song/") ? "document" : "catalog"} />}<SiteFooter owner="Fresh Radio. All rights reserved." quickLinks={[{ to: '/radio', label: 'Home' }, { to: '/radio/about', label: 'About Us' }, { to: '/radio/live', label: 'Live radios' }]} legalLinks={[{ to: '/radio/terms', label: 'Terms of Use' }, { to: '/radio/privacy', label: 'Privacy Policy' }, { to: '/radio/copyright', label: 'Copyright' }]} /></main><BackToTop /></>;
 }

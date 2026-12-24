@@ -1,3 +1,4 @@
+import { PageAd } from '@/components/page-ad';
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Search, ChevronDown } from "lucide-react";
@@ -165,10 +166,12 @@ export function GamePortal({ collection, title, description, searchQuery, onSear
         <div className="fresh-mosaic">{featuredGames.map((game, index) => <GameCard key={game.slug} game={game} index={index} backdrop />)}</div>
       </section>
       <ContinuePlaying />
+      <PageAd />
       <GameCarousel title="Explore favorites 🏆" items={initialPage.items.slice(24, 48)} multirow />
       {categoryOrder.map(slug => { const category = manifest.categories.find(item => item.slug === slug); return category ? <CategoryCarousel key={slug} category={category} /> : null; })}
       <section className="fresh-discovery" id="discover-games"><div className="fresh-section-heading"><h2>Discover more games</h2></div><p>Find your next favorite in the full catalog.</p><button type="button" className="fresh-browse-button" aria-expanded={browseOpen} aria-controls="full-catalog-grid" onClick={() => setBrowseOpen(open => !open)}>{browseOpen ? "Hide full catalog" : `Explore all ${manifest.total.toLocaleString("en-US")} games`} <ChevronDown size={18} /></button></section>
     </> : <section className="portal-intro"><h1>{normalizedQuery ? `Search results for “${normalizedQuery}”` : title}</h1><p>{normalizedQuery ? "Matching games from the complete catalog." : description}</p><span>{normalizedQuery ? `${displayedItems.length} shown (up to 60 matches)` : `${initialPage.total.toLocaleString("en-US")} games`}</span></section>}
+    {!homepage && displayedItems.length > 0 && <PageAd />}
     <div className="portal-results-status" role="status" aria-live="polite">{searching ? "Searching the full catalog…" : searchError || loadError}</div>
     {(!homepage || browseOpen) && <div id="full-catalog-grid"><VirtualGameGrid items={displayedItems} hasMore={hasMore} loadingMore={loadingMore} onLoadMore={loadMore} /></div>}
     {!searching && normalizedQuery && displayedItems.length === 0 && !searchError && <div className="portal-empty"><Search size={42} /><h2>No games found</h2><p>Try a shorter title or browse a category from the menu.</p><button type="button" onClick={() => onSearchChange("")}>Show all games</button></div>}
