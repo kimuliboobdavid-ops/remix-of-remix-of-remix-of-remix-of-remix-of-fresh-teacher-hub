@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { resourceTitle, type ResourceRecord } from '@/lib/resources';
 import { documentSlug } from '@/lib/document-metadata';
 import { classMenuAnimations } from '@/lib/class-hubs';
+import { documentExtension } from '@/lib/document-formats';
+import { storedDocumentExtension } from '@/lib/document-delivery-format';
 
 export const shareAnimations = [...new Set(Object.values(classMenuAnimations))];
 
@@ -97,6 +99,14 @@ export function DocumentDownload({ item }: { item: ResourceRecord }) {
   const pdf = convertedPdfUrl(item.pdfUrl);
   if (!pdf) return <FileDownload item={item} url={item.pdfUrl} />;
   return <><FileDownload item={item} url={pdf} label="PDF" /><FileDownload item={item} url={item.pdfUrl} label={(item.pdfUrl.split('.').pop() ?? 'Original').toUpperCase()} /></>;
+}
+
+/** Listing eligibility uses only local metadata; never fetch a file while browsing. */
+export function DocumentCardPrint({ item }: { item: ResourceRecord }) {
+  if (youtubeLesson(item.pdfUrl)) return null;
+  const format = storedDocumentExtension(item.pdfUrl) || documentExtension(item.pdfUrl);
+  if (format && format !== 'pdf' && !convertedPdfUrl(item.pdfUrl)) return null;
+  return <DocumentPrint item={item} />;
 }
 
 export function DocumentPrint({ item }: { item: ResourceRecord }) {
