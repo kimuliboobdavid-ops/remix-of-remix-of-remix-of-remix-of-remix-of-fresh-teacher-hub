@@ -231,6 +231,8 @@
   --appbar: oklch(0.29 0.02 270);
   --font-handwriting: 'Caveat', 'Segoe Print', cursive;
   --updates-ink: oklch(0.24 0.04 45);
+  --shortcut-ink: #2c1b0d;
+  --shortcut-surface: #fff4dc;
   --updates-ink-hover: oklch(0.39 0.10 35);
   --updates-wood-highlight: oklch(0.9 0.05 80 / 0.55);
   --updates-plank-shadow: 0 3px 2px oklch(0.2 0.03 45 / 0.25);
@@ -775,7 +777,9 @@ a, button, [role="button"], summary, label { touch-action: manipulation; -webkit
 .qs-overlay { z-index: 3100; background: color-mix(in oklab, var(--foreground) 48%, transparent); }
 .qs-dialog { position: fixed; z-index: 3101; top: 12dvh; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; width: min(620px, calc(100vw - 32px)); max-height: 76dvh; overflow: hidden; background: var(--card); color: var(--foreground); border: 1px solid var(--input); border-radius: 8px; box-shadow: 0 18px 60px color-mix(in oklab, var(--foreground) 25%, transparent); font-family: var(--font-sans); font-size: 16px; letter-spacing: 0; }
 .library-search-shortcut { display: none; }
-@media (min-width: 768px) { .library-search-shortcut { display: block; position: absolute; top: calc(100% + 1px); font: 600 10px/1 ui-monospace, monospace; white-space: nowrap; color: var(--updates-ink); } }
+@media (min-width: 768px) {
+  .wooden-top-bar .library-search-shortcut { display: block; position: absolute; top: calc(100% + 1px); font: 700 10px/1 ui-monospace, monospace; white-space: nowrap; color: var(--shortcut-ink); background: var(--shortcut-surface); padding: 2px 4px; border-radius: 3px; text-shadow: none; }
+}
 .qs-heading, .qs-form { flex-shrink: 0; }
 .qs-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 16px 8px 20px; }
 .qs-dialog button { appearance: none; border: 0; background: transparent; cursor: pointer; font-family: inherit; }
@@ -923,7 +927,7 @@ html.dark .homepage-instruction { color: #fff; }
 html.dark .homepage-brand, html.dark .homepage-brand * { color: var(--foreground); }
 html.dark a.africaVotesChat { background: var(--card) !important; border: 1px solid var(--border); }
 
-html.dark .library-search-shortcut { color: var(--foreground); }
+html.dark:not([data-app="games"]), html[data-app="games"][data-theme="dark"] { --shortcut-ink: #fff4dc; --shortcut-surface: #2c1b0d; }
 
 /* ===== Fresh TV (Entertainment) — imported from the Fresh TV repository, scoped to its pages ===== */
 @theme inline {

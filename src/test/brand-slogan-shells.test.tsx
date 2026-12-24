@@ -85,4 +85,11 @@ describe('the app slogan in every section top bar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close search' }));
     expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
   });
+
+  it.each([{ key: 'k', ctrlKey: true }, { key: 'k', metaKey: true }, { key: '/' }])('opens Games search with %j', shortcut => {
+    routerMock.pathname = '/games';
+    render(<PortalChrome><p>games page</p></PortalChrome>);
+    fireEvent.keyDown(window, shortcut);
+    expect(screen.getByRole('searchbox', { name: 'Search all games' })).toHaveFocus();
+  });
 });

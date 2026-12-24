@@ -1,5 +1,10 @@
 # Repository import (Fresh-Teacher/fresh-teacher.github.io)
 
+# Search shortcut consistency
+
+- [ ] Make the keyboard hint readable in both themes across all four wooden top bars.
+- [ ] Verify section-specific keyboard search, typing safeguards and desktop/phone appearance.
+
 # Fresh Games Cloudflare covers
 
 - [x] Resolve GameMonetize covers to uploaded Cloudflare WebP images first across cards, history, recommendations and player posters; retain MacVG assets and provider fallback.
